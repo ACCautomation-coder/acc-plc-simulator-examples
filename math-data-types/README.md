@@ -3,7 +3,7 @@
 A batch totaliser that shows why an INT total goes negative, and how DINT and REAL fix it.
 
 - 📖 **Full step-by-step tutorial:** https://accautomation.ca/plc-math-data-types-int-dint-real/
-- ▶️ **Video:** https://youtu.be/ruhZt_FMy-E
+- ▶️ **Video:** https://youtu.be/RxdJ3VoL0dc
 - 🖥️ **Run it free in your browser:** [ACC PLC Simulator](https://accautomation.ca/simulator/), no install
 
 ## Files
