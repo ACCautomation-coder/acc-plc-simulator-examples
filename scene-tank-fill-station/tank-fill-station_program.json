@@ -1,0 +1,543 @@
+{
+  "version": 2,
+  "name": "Tank Fill Station",
+  "exported": "2026-09-28T00:00:00.000Z",
+  "notes": "MODBUS ADDRESS MAP — Tank Fill Station\n\nDISCRETE INPUTS (scene → master, read-only)\n  10001  X1   Low Float (20%)            ON = level at or below 20%\n  10002  X2   High Float (85%)           ON = level at or above 85%\n  10003  X3   Start PB (N.O.)            ON while button pressed\n  10004  X4   Stop PB (N.C.)             OFF while button pressed\n  10005  X5   E-Stop (N.C. latching)     OFF = E-Stop engaged\n  10006  X6   Auto/Manual Selector       ON = Auto mode\n  10007  X7   Inlet Valve PB (Manual)    ON while button pressed\n  10008  X8   Drain Pump PB (Manual)     ON while button pressed\n  10009  X9   Mixer PB (Manual)          ON while button pressed\n  10010  X10  Overflow Float (95%)       ON = level at or above 95%\n\nCOILS (master → scene, read/write)\n  00001  Y1   Inlet Valve                ON = valve open\n  00002  Y2   Drain Pump                 ON = pump running\n  00003  Y3   Overflow Alarm             ON = strobe active\n  00004  Y4   Mixer Motor                ON = agitator running\n\nINPUT REGISTERS (scene → master, read-only)\n  30001  Tank Level × 10                Integer 0–1000 = 0.0–100.0%\n         Divide by 10 in your PLC to get the display value.\n         Example: register value 437 = 43.7% full.\n         Updates continuously during fill and drain cycles.\n         Useful for analog display on HMI or SCADA trend.",
+  "program": [
+    {
+      "id": 1,
+      "rn": 0,
+      "comment": "AUTO RUN LATCH — (Start X3 OR Seal-in C1) · Stop X4 N.C. · E-Stop X5 N.C. · Auto Mode X6",
+      "elements": [
+        {
+          "id": 101,
+          "kind": "parallel",
+          "type": "XIC",
+          "addr": "",
+          "branches": [
+            [
+              {
+                "id": 102,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "X3"
+              }
+            ],
+            [
+              {
+                "id": 103,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": 104,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X4"
+        },
+        {
+          "id": 105,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X5"
+        },
+        {
+          "id": 106,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X6"
+        },
+        {
+          "id": 107,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "C1"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "rn": 1,
+      "comment": "CLEAR FILL PHASE — reset when system not running (Stop / E-Stop / Manual)",
+      "elements": [
+        {
+          "id": 108,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C1"
+        },
+        {
+          "id": 109,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C2"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "rn": 2,
+      "comment": "CLEAR MIX PHASE — reset when system not running",
+      "elements": [
+        {
+          "id": 110,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C1"
+        },
+        {
+          "id": 111,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C3"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "rn": 3,
+      "comment": "CLEAR DRAIN PHASE — reset when system not running",
+      "elements": [
+        {
+          "id": 112,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C1"
+        },
+        {
+          "id": 113,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C4"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "rn": 4,
+      "comment": "START FILL — C1 running and no phase currently active",
+      "elements": [
+        {
+          "id": 114,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C1"
+        },
+        {
+          "id": 115,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C2"
+        },
+        {
+          "id": 116,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C3"
+        },
+        {
+          "id": 117,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C4"
+        },
+        {
+          "id": 118,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C2"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "rn": 5,
+      "comment": "END FILL — high float X2 reached (85%) — transition to Mix",
+      "elements": [
+        {
+          "id": 119,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C2"
+        },
+        {
+          "id": 120,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X2"
+        },
+        {
+          "id": 121,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C2"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "rn": 6,
+      "comment": "START MIX — running and no phase active (Fill just ended)",
+      "elements": [
+        {
+          "id": 122,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C1"
+        },
+        {
+          "id": 123,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C2"
+        },
+        {
+          "id": 124,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C3"
+        },
+        {
+          "id": 125,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C4"
+        },
+        {
+          "id": 126,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C3"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "rn": 7,
+      "comment": "MIX TIMER — 15 seconds preset (15000 ms) — timer resets automatically when C3 drops",
+      "elements": [
+        {
+          "id": 127,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C3"
+        },
+        {
+          "id": 128,
+          "kind": "block",
+          "type": "TON",
+          "addr": "T1",
+          "pre": 15000
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "rn": 8,
+      "comment": "END MIX — timer T1 done — transition to Drain",
+      "elements": [
+        {
+          "id": 129,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C3"
+        },
+        {
+          "id": 130,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "T1"
+        },
+        {
+          "id": 131,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C3"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "rn": 9,
+      "comment": "START DRAIN — running and no phase active (Mix just ended)",
+      "elements": [
+        {
+          "id": 132,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C1"
+        },
+        {
+          "id": 133,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C2"
+        },
+        {
+          "id": 134,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C3"
+        },
+        {
+          "id": 135,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C4"
+        },
+        {
+          "id": 136,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C4"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "rn": 10,
+      "comment": "END DRAIN — low float X1 ON (level at 20%) — cycle repeats from Fill",
+      "elements": [
+        {
+          "id": 137,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C4"
+        },
+        {
+          "id": 138,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X1"
+        },
+        {
+          "id": 139,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C4"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "rn": 11,
+      "comment": "Y1 INLET VALVE — Auto: Fill phase + no overflow | Manual: X7 | Blocked by Stop+E-Stop",
+      "elements": [
+        {
+          "id": 140,
+          "kind": "parallel",
+          "type": "XIC",
+          "addr": "",
+          "branches": [
+            [
+              {
+                "id": 141,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C2"
+              },
+              {
+                "id": 142,
+                "kind": "contact",
+                "type": "XIO",
+                "addr": "X10"
+              }
+            ],
+            [
+              {
+                "id": 143,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "X7"
+              },
+              {
+                "id": 144,
+                "kind": "contact",
+                "type": "XIO",
+                "addr": "X6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": 145,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X4"
+        },
+        {
+          "id": 146,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X5"
+        },
+        {
+          "id": 147,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y1"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "rn": 12,
+      "comment": "Y2 DRAIN PUMP — Auto: Drain phase | Manual: X8 | Blocked by Stop+E-Stop",
+      "elements": [
+        {
+          "id": 148,
+          "kind": "parallel",
+          "type": "XIC",
+          "addr": "",
+          "branches": [
+            [
+              {
+                "id": 149,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C4"
+              }
+            ],
+            [
+              {
+                "id": 150,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "X8"
+              },
+              {
+                "id": 151,
+                "kind": "contact",
+                "type": "XIO",
+                "addr": "X6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": 152,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X4"
+        },
+        {
+          "id": 153,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X5"
+        },
+        {
+          "id": 154,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y2"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "rn": 13,
+      "comment": "Y3 OVERFLOW ALARM — X10 overflow float (95%) fires alarm regardless of mode",
+      "elements": [
+        {
+          "id": 155,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X10"
+        },
+        {
+          "id": 156,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "rn": 14,
+      "comment": "Y4 MIXER MOTOR — Auto: Mix phase | Manual: X9 | Blocked by Stop+E-Stop",
+      "elements": [
+        {
+          "id": 157,
+          "kind": "parallel",
+          "type": "XIC",
+          "addr": "",
+          "branches": [
+            [
+              {
+                "id": 158,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C3"
+              }
+            ],
+            [
+              {
+                "id": 159,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "X9"
+              },
+              {
+                "id": 160,
+                "kind": "contact",
+                "type": "XIO",
+                "addr": "X6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": 161,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X4"
+        },
+        {
+          "id": 162,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X5"
+        },
+        {
+          "id": 163,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y4"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "rn": 15,
+      "comment": "MODBUS ADDRESS MAP ── Discrete Inputs (scene→master): X1=DI10001 Low Float 20% | X2=DI10002 High Float 85% | X3=DI10003 Start PB | X4=DI10004 Stop N.C. | X5=DI10005 E-Stop N.C. | X6=DI10006 Auto/Manual | X7=DI10007 Inlet PB | X8=DI10008 Drain PB | X9=DI10009 Mixer PB | X10=DI10010 Overflow Float 95% ── Coils (master→scene): Y1=Coil00001 Inlet Valve | Y2=Coil00002 Drain Pump | Y3=Coil00003 Overflow Alarm | Y4=Coil00004 Mixer Motor ── Input Register (scene→master): IR30001=Tank Level ×10 (0–1000 = 0.0–100.0%) — divide by 10 in PLC for display value",
+      "elements": []
+    }
+  ],
+  "comments": {
+    "X3": "Start PB",
+    "C1": "Auto Running",
+    "X4": "Stop N.C.",
+    "X5": "E-Stop N.C.",
+    "X6": "Auto Mode",
+    "C2": "Fill Phase",
+    "C3": "Mix Phase",
+    "C4": "Drain Phase",
+    "X2": "High Float 85%",
+    "T1": "Mix 15s",
+    "X1": "Low Float 20%",
+    "X10": "Overflow Float 95%",
+    "X7": "Inlet PB Manual",
+    "Y1": "Inlet Valve",
+    "X8": "Drain PB Manual",
+    "Y2": "Drain Pump",
+    "Y3": "Overflow Alarm",
+    "X9": "Mixer PB Manual",
+    "Y4": "Mixer Motor"
+  }
+}
