@@ -1,0 +1,170 @@
+{
+  "version": 2,
+  "name": "Traffic Light Drum - After Online Edits",
+  "exported": "2026-12-07T00:00:00.000Z",
+  "notes": "v1.127+ example for the Traffic Light Intersection scene, tutorial 'How to Do an Online Edit on a Running PLC'. This is acc-example-traffic-drum.json after three online edits made in RUN: (1) drum step 1 (NS green) 5000 -> 8000 ms; (2) X2 (scene Ped PB E/W) latches the call C2, step 1 needs 8 s AND C2, EQU D1 = 4 (EW green) unlatches C2; (3) X4 reset also unlatches C2. X3 = Run enable (X tab, maintained). X4 = Reset (X tab). D1 = drum step, D2 = completed cycles, C1 = drum done bit. Use it to check your own result.",
+  "program": [
+    {
+      "id": 1,
+      "rn": 0,
+      "comment": "TRAFFIC SEQUENCE — while X3 is ON the drum steps through six patterns on Y1-Y6; step 1 (NS green) needs 8 s AND the call C2; X4 resets to step 1; C1 pulses once per cycle",
+      "elements": [
+        {
+          "id": 101,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X3"
+        },
+        {
+          "id": 102,
+          "kind": "block",
+          "type": "DRUM",
+          "addr": "D1",
+          "out": "Y1",
+          "outs": 6,
+          "rst": "X4",
+          "dn": "C1",
+          "pre": 0,
+          "steps": [
+            {
+              "p": 33,
+              "t": 8000,
+              "ev": "C2"
+            },
+            {
+              "p": 34,
+              "t": 2000,
+              "ev": ""
+            },
+            {
+              "p": 36,
+              "t": 1000,
+              "ev": ""
+            },
+            {
+              "p": 12,
+              "t": 5000,
+              "ev": ""
+            },
+            {
+              "p": 20,
+              "t": 2000,
+              "ev": ""
+            },
+            {
+              "p": 36,
+              "t": 1000,
+              "ev": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "rn": 1,
+      "comment": "EW CALL (online edit 2) — a pedestrian at the E/W button (X2) wants to cross the N/S road; latch the call",
+      "elements": [
+        {
+          "id": 103,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X2"
+        },
+        {
+          "id": 104,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C2"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "rn": 2,
+      "comment": "CALL SERVED (online edit 2) — once the drum is at step 4 (EW green) clear the call",
+      "elements": [
+        {
+          "id": 105,
+          "kind": "compare",
+          "type": "EQU",
+          "addr": "D1",
+          "cmp": 4,
+          "dt": "INT"
+        },
+        {
+          "id": 106,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C2"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "rn": 3,
+      "comment": "CYCLE COUNT — once per completed cycle (P on the done bit C1) add 1 to D2",
+      "elements": [
+        {
+          "id": 107,
+          "kind": "contact",
+          "type": "P",
+          "addr": "C1"
+        },
+        {
+          "id": 108,
+          "kind": "block",
+          "type": "INC",
+          "addr": "D2",
+          "dt": "INT",
+          "pre": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "rn": 4,
+      "comment": "RESET (online edit 3) — X4 clears the cycle count and any waiting call",
+      "elements": [
+        {
+          "id": 109,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X4"
+        },
+        {
+          "id": 110,
+          "kind": "block",
+          "type": "MOV",
+          "addr": "D2",
+          "src": "0",
+          "dt": "INT",
+          "pre": 0
+        },
+        {
+          "id": 111,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C2"
+        }
+      ]
+    }
+  ],
+  "comments": {
+    "X2": "Ped PB E/W",
+    "X3": "Run Enable Switch",
+    "X4": "Reset PB",
+    "Y1": "NS Green",
+    "Y2": "NS Yellow",
+    "Y3": "NS Red",
+    "Y4": "EW Green",
+    "Y5": "EW Yellow",
+    "Y6": "EW Red",
+    "C1": "Drum Cycle Done",
+    "C2": "EW Call",
+    "D1": "Drum Step",
+    "D2": "Cycle Count"
+  },
+  "dregs": {},
+  "dfmt": {}
+}
