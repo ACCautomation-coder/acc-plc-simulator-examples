@@ -1,0 +1,146 @@
+{
+  "version": 2,
+  "name": "Conveyor Scene — Bi-directional Belt with Direction Latch",
+  "exported": "2026-09-28T00:00:00.000Z",
+  "program": [
+    {
+      "id": 101,
+      "rn": 0,
+      "comment": "Motor Run — Seal-In Circuit",
+      "elements": [
+        {
+          "id": 102,
+          "kind": "parallel",
+          "branches": [
+            [
+              {
+                "id": 103,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "X1"
+              }
+            ],
+            [
+              {
+                "id": 104,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": 105,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X2"
+        },
+        {
+          "id": 106,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "C1"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "rn": 1,
+      "comment": "Direction Latch — Set Reverse (Right Sensor)",
+      "elements": [
+        {
+          "id": 108,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C1"
+        },
+        {
+          "id": 109,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X4"
+        },
+        {
+          "id": 110,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C2"
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "rn": 2,
+      "comment": "Direction Latch — Reset to Forward (Left Sensor)",
+      "elements": [
+        {
+          "id": 112,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C1"
+        },
+        {
+          "id": 113,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X3"
+        },
+        {
+          "id": 114,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C2"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "rn": 3,
+      "comment": "Motor Run Output",
+      "elements": [
+        {
+          "id": 116,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C1"
+        },
+        {
+          "id": 117,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y1"
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "rn": 4,
+      "comment": "Direction Output (ON = Reverse)",
+      "elements": [
+        {
+          "id": 119,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C2"
+        },
+        {
+          "id": 120,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y2"
+        }
+      ]
+    }
+  ],
+  "comments": {
+    "X1": "Start PB",
+    "C1": "Motor Run Relay",
+    "X2": "Stop PB (N.C.)",
+    "X4": "Right End Sensor",
+    "C2": "Direction Latch",
+    "X3": "Left End Sensor",
+    "Y1": "Motor Run",
+    "Y2": "Direction (ON = Reverse)"
+  }
+}
