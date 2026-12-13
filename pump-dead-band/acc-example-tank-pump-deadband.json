@@ -1,0 +1,119 @@
+{
+  "version": 2,
+  "name": "Tank Pump Dead Band (Hysteresis)",
+  "exported": "2026-12-07T00:00:00.000Z",
+  "notes": "Tank Fill scene, linked as the only scene at offset 0. Simulator v1.133+: the tank's 4-20 mA level transmitter is wired to AX1 (default 4-20 mA card: 0-4095 counts). The scene holds X4 Stop (N.C.), X5 E-Stop (N.C.) and X6 Auto ON. Press Start X3 to run. The drain pump Y2 is the pump being controlled. While running, the inlet Y1 opens on the 1 s clock SB6 (half a second in every second) to stand in for product arriving from an upstream machine; a real plant would not have this rung. SCL scales AX1 to percent in D1 (REAL). D10 = setpoint 50.0 % and D12 = dead band 40.0 % (REAL, loaded with the program; change them on the D tab with the PLC in STOP). CPT works out the pump ON level D14 = D10 + D12 / 2 (70.0 %) and the pump OFF level D16 = D10 - D12 / 2 (30.0 %). The pump latch C2 turns on at or above D14 and off at or below D16 (hysteresis), so the pump runs about 20 s and rests about 20 s instead of switching every second. D20 counts pump starts (INT); Start X3 clears it. Y3 = high level alarm at 90 % or the overflow float X10. Compare with acc-example-tank-pump-chatter.json, the same program with a single setpoint and no dead band.",
+  "program": [
+    {"id": 1, "rn": 0,
+     "comment": "LEVEL % — SCL scales AX1 counts 0–4095 to 0.0–100.0 % in D1 (REAL)",
+     "elements": [
+       {"id":101,"kind":"contact","type":"XIC","addr":"SB1"},
+       {"id":102,"kind":"block","type":"SCL","addr":"D1","src":"AX1","inMin":0,"inMax":4095,"outMin":0,"outMax":100,"dt":"REAL","pre":0}
+     ]},
+    {"id": 2, "rn": 1,
+     "comment": "AUTO RUN — (Start X3 OR seal-in C1) · Stop X4 N.C. · E-Stop X5 N.C. · Auto X6",
+     "elements": [
+       {"id":105,"kind":"parallel","type":"XIC","addr":"","branches":[
+         [
+           {"id":103,"kind":"contact","type":"XIC","addr":"X3"}
+         ],
+         [
+           {"id":104,"kind":"contact","type":"XIC","addr":"C1"}
+         ]
+       ]},
+       {"id":106,"kind":"contact","type":"XIC","addr":"X4"},
+       {"id":107,"kind":"contact","type":"XIC","addr":"X5"},
+       {"id":108,"kind":"contact","type":"XIC","addr":"X6"},
+       {"id":109,"kind":"output","type":"OTE","addr":"C1"}
+     ]},
+    {"id": 3, "rn": 2,
+     "comment": "INFLOW (test load) — stands in for an upstream machine: inlet Y1 open half a second in every second (SB6) while running. Not part of a real pump program",
+     "elements": [
+       {"id":110,"kind":"contact","type":"XIC","addr":"C1"},
+       {"id":111,"kind":"contact","type":"XIC","addr":"SB6"},
+       {"id":112,"kind":"contact","type":"XIO","addr":"X10"},
+       {"id":113,"kind":"output","type":"OTE","addr":"Y1"}
+     ]},
+    {"id": 4, "rn": 3,
+     "comment": "ON AND OFF LEVELS — from setpoint D10 and dead band D12 (REAL): ON D14 = D10 + D12/2, OFF D16 = D10 − D12/2",
+     "elements": [
+       {"id":114,"kind":"contact","type":"XIC","addr":"SB1"},
+       {"id":115,"kind":"block","type":"CPT","addr":"D14","expr":"D10 + D12 / 2.0","dt":"REAL","pre":0},
+       {"id":116,"kind":"block","type":"CPT","addr":"D16","expr":"D10 - D12 / 2.0","dt":"REAL","pre":0}
+     ]},
+    {"id": 5, "rn": 4,
+     "comment": "PUMP ON — running and level at or above the ON level D14 (latch C2)",
+     "elements": [
+       {"id":117,"kind":"contact","type":"XIC","addr":"C1"},
+       {"id":118,"kind":"compare","type":"GEQ","addr":"D1","cmp":"D14","dt":"REAL"},
+       {"id":119,"kind":"output","type":"OTL","addr":"C2"}
+     ]},
+    {"id": 6, "rn": 5,
+     "comment": "PUMP OFF — level at or below the OFF level D16 OR not running (unlatch C2). Between D16 and D14 the pump keeps doing what it was doing: that is the dead band",
+     "elements": [
+       {"id":122,"kind":"parallel","type":"XIC","addr":"","branches":[
+         [
+           {"id":120,"kind":"compare","type":"LEQ","addr":"D1","cmp":"D16","dt":"REAL"}
+         ],
+         [
+           {"id":121,"kind":"contact","type":"XIO","addr":"C1"}
+         ]
+       ]},
+       {"id":123,"kind":"output","type":"OTU","addr":"C2"}
+     ]},
+    {"id": 7, "rn": 6,
+     "comment": "Y2 PUMP — follows the pump latch C2",
+     "elements": [
+       {"id":124,"kind":"contact","type":"XIC","addr":"C2"},
+       {"id":125,"kind":"output","type":"OTE","addr":"Y2"}
+     ]},
+    {"id": 8, "rn": 7,
+     "comment": "PUMP STARTS — one count on each rising edge of Y2 (D20, INT)",
+     "elements": [
+       {"id":126,"kind":"contact","type":"P","addr":"Y2"},
+       {"id":127,"kind":"block","type":"INC","addr":"D20","dt":"INT","pre":0}
+     ]},
+    {"id": 9, "rn": 8,
+     "comment": "CLEAR STARTS — each press of Start X3 sets the start count back to 0",
+     "elements": [
+       {"id":128,"kind":"contact","type":"P","addr":"X3"},
+       {"id":129,"kind":"block","type":"MOV","addr":"D20","src":"0","dt":"INT","pre":0}
+     ]},
+    {"id": 10, "rn": 9,
+     "comment": "Y3 HIGH LEVEL ALARM — level at or above 90.0 % OR overflow float X10",
+     "elements": [
+       {"id":132,"kind":"parallel","type":"XIC","addr":"","branches":[
+         [
+           {"id":130,"kind":"compare","type":"GEQ","addr":"D1","cmp":90,"dt":"REAL"}
+         ],
+         [
+           {"id":131,"kind":"contact","type":"XIC","addr":"X10"}
+         ]
+       ]},
+       {"id":133,"kind":"output","type":"OTE","addr":"Y3"}
+     ]}
+  ],
+  "comments": {
+    "SB1": "Always ON",
+    "SB6": "1 s Clock",
+    "AX1": "Level counts",
+    "D1": "Level %",
+    "D10": "Setpoint %",
+    "D12": "Dead Band %",
+    "D14": "Pump ON %",
+    "D16": "Pump OFF %",
+    "D20": "Pump Starts",
+    "X3": "Start PB",
+    "X4": "Stop N.C.",
+    "X5": "E-Stop N.C.",
+    "X6": "Auto Mode",
+    "X10": "Overflow Float",
+    "C1": "Auto Running",
+    "C2": "Pump Called",
+    "Y1": "Inflow (Test)",
+    "Y2": "Pump",
+    "Y3": "High Alarm"
+  },
+  "dregs": {"D11": 16968, "D13": 16928},
+  "dfmt": {"D1": "REAL", "D10": "REAL", "D12": "REAL", "D14": "REAL", "D16": "REAL"}
+}
