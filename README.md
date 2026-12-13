@@ -39,7 +39,7 @@ Help: [simulator help](https://accautomation.ca/simulator/acc-plc-simulator-help
 | [Analog Scaling with SCL: 0-4095 to Engineering Units](analog-scaling-scl/) | Ladder + ST | [Read](https://accautomation.ca/plc-analog-scaling-scl/) | [Watch](https://youtu.be/WD8T9xsDfE4) |
 | [Pump Dead Band (Hysteresis): Why a Pump Short Cycles](pump-dead-band/) | Ladder + ST | [Read](https://accautomation.ca/plc-pump-dead-band-hysteresis/) | [Watch](https://youtu.be/ayPj69bhgyo) |
 | [Analog Tank Level Control](analog-tank-level/) | Ladder + ST | - | - |
-| [PLC Math and Data Types: INT vs DINT vs REAL](math-data-types/) | Ladder | [Read](https://accautomation.ca/plc-math-data-types-int-dint-real/) | [Watch](https://youtu.be/ruhZt_FMy-E) |
+| [PLC Math and Data Types: INT vs DINT vs REAL](math-data-types/) | Ladder | [Read](https://accautomation.ca/plc-math-data-types-int-dint-real/) | [Watch](https://youtu.be/RxdJ3VoL0dc) |
 | [Indirect Addressing: Recipe Select with Pointers](indirect-addressing-recipe/) | Ladder + ST | [Read](https://accautomation.ca/plc-indirect-addressing-recipe-pointers/) | [Watch](https://youtu.be/sdn_hbPxxes) |
 | [Parts Buffer and Run-Time Service](parts-buffer-runtime/) | Ladder | [Read](https://accautomation.ca/free-plc-simulator-update-online-editing-drum-sequencer/) | [Watch](https://youtu.be/_PJaUYQenfE) |
 
