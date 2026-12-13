@@ -1,0 +1,185 @@
+{
+  "version": 2,
+  "name": "Tank Recipe Select with Pointers",
+  "exported": "2026-11-23T00:00:00.000Z",
+  "notes": "Tank Fill scene, linked as the only scene at offset 0. Simulator v1.133+: the tank's 4-20 mA level transmitter is wired to AX1 (0-4095 counts). SCL scales AX1 to whole percent in D20 (INT). Three recipes, each a fill setpoint and a drain-to setpoint. Fill table D100-D102 (50/65/80 %) is loaded on the first scan; drain table D110-D112 (40/30/25 %) starts from dregs. D1 = recipe number 0-2. Pick the recipe with the selector X6 in MANUAL: Inlet PB X7 = recipe A, Drain PB X8 = recipe B, Mixer PB X9 = recipe C. Pointers D2 = 100 + D1 and D3 = 110 + D1; MOV D[D2] and MOV D[D3] fetch the working setpoints D10 (fill to) and D11 (drain to). Switch X6 to AUTO and press Start X3: fill to D10, drain to D11, repeat. Mixer above 30 %. C4 (LIM 0-2 on D1) lets the fetch run only for a valid recipe: try D1 = 3 or 5000 in the D tab (PLC in STOP) and the cycle stops with the alarm Y3 on; pick a recipe in MANUAL to clear it. A pointer outside D1-D4000 would also set SB11/SB12 (stops the cycle, Y3 on); Stop X4 clears the fault flags and SW17.",
+  "program": [
+    {"id": 1, "rn": 0,
+     "comment": "LOAD FILL TABLE — first scan only: recipe A, B, C fill setpoints (%) into D100-D102",
+     "elements": [
+       {"id":101,"kind":"contact","type":"XIC","addr":"SB3"},
+       {"id":102,"kind":"block","type":"MOV","addr":"D100","src":"50","dt":"INT","pre":0},
+       {"id":103,"kind":"block","type":"MOV","addr":"D101","src":"65","dt":"INT","pre":0},
+       {"id":104,"kind":"block","type":"MOV","addr":"D102","src":"80","dt":"INT","pre":0}
+     ]},
+    {"id": 2, "rn": 1,
+     "comment": "SELECT RECIPE A — MANUAL (X6 off), one press of X7 sets recipe number 0",
+     "elements": [
+       {"id":105,"kind":"contact","type":"XIO","addr":"X6"},
+       {"id":106,"kind":"contact","type":"P","addr":"X7"},
+       {"id":107,"kind":"block","type":"MOV","addr":"D1","src":"0","dt":"INT","pre":0}
+     ]},
+    {"id": 3, "rn": 2,
+     "comment": "SELECT RECIPE B — MANUAL (X6 off), one press of X8 sets recipe number 1",
+     "elements": [
+       {"id":108,"kind":"contact","type":"XIO","addr":"X6"},
+       {"id":109,"kind":"contact","type":"P","addr":"X8"},
+       {"id":110,"kind":"block","type":"MOV","addr":"D1","src":"1","dt":"INT","pre":0}
+     ]},
+    {"id": 4, "rn": 3,
+     "comment": "SELECT RECIPE C — MANUAL (X6 off), one press of X9 sets recipe number 2",
+     "elements": [
+       {"id":111,"kind":"contact","type":"XIO","addr":"X6"},
+       {"id":112,"kind":"contact","type":"P","addr":"X9"},
+       {"id":113,"kind":"block","type":"MOV","addr":"D1","src":"2","dt":"INT","pre":0}
+     ]},
+    {"id": 5, "rn": 4,
+     "comment": "C4 RECIPE OK — LIM: the recipe number is 0, 1 or 2, so the pointers can only land inside the tables",
+     "elements": [
+       {"id":160,"kind":"compare","type":"LIM","addr":"D1","lo":0,"hi":2,"cmp":0,"dt":"INT"},
+       {"id":161,"kind":"output","type":"OTE","addr":"C4"}
+     ]},
+    {"id": 6, "rn": 5,
+     "comment": "FETCH RECIPE — only with a valid recipe: pointers D2 = 100 + recipe and D3 = 110 + recipe, then MOV through them into the working setpoints",
+     "elements": [
+       {"id":114,"kind":"contact","type":"XIC","addr":"C4"},
+       {"id":115,"kind":"block","type":"ADD","addr":"D2","a":"100","b":"D1","dt":"INT","pre":0},
+       {"id":116,"kind":"block","type":"ADD","addr":"D3","a":"110","b":"D1","dt":"INT","pre":0},
+       {"id":117,"kind":"block","type":"MOV","addr":"D10","src":"D[D2]","st":"INT","dt":"INT","pre":0},
+       {"id":118,"kind":"block","type":"MOV","addr":"D11","src":"D[D3]","st":"INT","dt":"INT","pre":0}
+     ]},
+    {"id": 7, "rn": 6,
+     "comment": "LEVEL % — SCL scales AX1 counts 0-4095 to 0-100 % in D20 (INT, rounded)",
+     "elements": [
+       {"id":119,"kind":"contact","type":"XIC","addr":"SB1"},
+       {"id":120,"kind":"block","type":"SCL","addr":"D20","src":"AX1","inMin":0,"inMax":4095,"outMin":0,"outMax":100,"dt":"INT","pre":0}
+     ]},
+    {"id": 8, "rn": 7,
+     "comment": "AUTO RUN — (Start X3 OR seal-in C1) · Stop X4 N.C. · E-Stop X5 N.C. · Auto X6 · recipe OK C4 · no math fault",
+     "elements": [
+       {"id":123,"kind":"parallel","type":"XIC","addr":"","branches":[
+         [
+           {"id":121,"kind":"contact","type":"XIC","addr":"X3"}
+         ],
+         [
+           {"id":122,"kind":"contact","type":"XIC","addr":"C1"}
+         ]
+       ]},
+       {"id":124,"kind":"contact","type":"XIC","addr":"X4"},
+       {"id":125,"kind":"contact","type":"XIC","addr":"X5"},
+       {"id":126,"kind":"contact","type":"XIC","addr":"X6"},
+       {"id":162,"kind":"contact","type":"XIC","addr":"C4"},
+       {"id":127,"kind":"contact","type":"XIO","addr":"SB12"},
+       {"id":128,"kind":"output","type":"OTE","addr":"C1"}
+     ]},
+    {"id": 9, "rn": 8,
+     "comment": "C2 FILLING — running, not draining, level below the recipe's fill setpoint D10",
+     "elements": [
+       {"id":129,"kind":"contact","type":"XIC","addr":"C1"},
+       {"id":130,"kind":"contact","type":"XIO","addr":"C3"},
+       {"id":131,"kind":"compare","type":"LES","addr":"D20","cmp":"D10","dt":"INT"},
+       {"id":132,"kind":"output","type":"OTE","addr":"C2"}
+     ]},
+    {"id": 10, "rn": 9,
+     "comment": "START DRAIN — running and level at or above the fill setpoint D10 (latch C3)",
+     "elements": [
+       {"id":133,"kind":"contact","type":"XIC","addr":"C1"},
+       {"id":134,"kind":"compare","type":"GEQ","addr":"D20","cmp":"D10","dt":"INT"},
+       {"id":135,"kind":"output","type":"OTL","addr":"C3"}
+     ]},
+    {"id": 11, "rn": 10,
+     "comment": "END DRAIN — level at or below the recipe's drain-to setpoint D11 OR not running (unlatch C3)",
+     "elements": [
+       {"id":138,"kind":"parallel","type":"XIC","addr":"","branches":[
+         [
+           {"id":136,"kind":"compare","type":"LEQ","addr":"D20","cmp":"D11","dt":"INT"}
+         ],
+         [
+           {"id":137,"kind":"contact","type":"XIO","addr":"C1"}
+         ]
+       ]},
+       {"id":139,"kind":"output","type":"OTU","addr":"C3"}
+     ]},
+    {"id": 12, "rn": 11,
+     "comment": "Y1 INLET VALVE — filling, blocked by the overflow float X10",
+     "elements": [
+       {"id":140,"kind":"contact","type":"XIC","addr":"C2"},
+       {"id":141,"kind":"contact","type":"XIO","addr":"X10"},
+       {"id":142,"kind":"output","type":"OTE","addr":"Y1"}
+     ]},
+    {"id": 13, "rn": 12,
+     "comment": "Y2 DRAIN PUMP — draining",
+     "elements": [
+       {"id":143,"kind":"contact","type":"XIC","addr":"C3"},
+       {"id":144,"kind":"output","type":"OTE","addr":"Y2"}
+     ]},
+    {"id": 14, "rn": 13,
+     "comment": "Y4 MIXER — running and level above 30 % (blades covered)",
+     "elements": [
+       {"id":145,"kind":"contact","type":"XIC","addr":"C1"},
+       {"id":146,"kind":"compare","type":"GRT","addr":"D20","cmp":30,"dt":"INT"},
+       {"id":147,"kind":"output","type":"OTE","addr":"Y4"}
+     ]},
+    {"id": 15, "rn": 14,
+     "comment": "Y3 ALARM — overflow float X10 OR bad recipe number (C4 off) OR math fault SB12 (a pointer outside D1-D4000 sets SB11)",
+     "elements": [
+       {"id":150,"kind":"parallel","type":"XIC","addr":"","branches":[
+         [
+           {"id":148,"kind":"contact","type":"XIC","addr":"X10"}
+         ],
+         [
+           {"id":163,"kind":"contact","type":"XIO","addr":"C4"}
+         ],
+         [
+           {"id":149,"kind":"contact","type":"XIC","addr":"SB12"}
+         ]
+       ]},
+       {"id":151,"kind":"output","type":"OTE","addr":"Y3"}
+     ]},
+    {"id": 16, "rn": 15,
+     "comment": "FAULT RESET — while Stop X4 is pressed, clear the sticky flags and the error code",
+     "elements": [
+       {"id":152,"kind":"contact","type":"XIO","addr":"X4"},
+       {"id":153,"kind":"output","type":"OTU","addr":"SB9"},
+       {"id":154,"kind":"output","type":"OTU","addr":"SB10"},
+       {"id":155,"kind":"output","type":"OTU","addr":"SB11"},
+       {"id":156,"kind":"block","type":"MOV","addr":"SW17","src":"0","pre":0}
+     ]}
+  ],
+  "comments": {
+    "SB1": "Always ON",
+    "SB3": "First Scan",
+    "SB12": "Math Error",
+    "AX1": "Level counts",
+    "X3": "Start PB",
+    "X4": "Stop N.C.",
+    "X5": "E-Stop N.C.",
+    "X6": "Auto Mode",
+    "X7": "Recipe A (Inlet PB)",
+    "X8": "Recipe B (Drain PB)",
+    "X9": "Recipe C (Mixer PB)",
+    "X10": "Overflow Float",
+    "C1": "Auto Running",
+    "C2": "Filling",
+    "C3": "Draining",
+    "Y1": "Inlet Valve",
+    "Y2": "Drain Pump",
+    "Y3": "Alarm",
+    "Y4": "Mixer",
+    "D1": "Recipe Number 0-2",
+    "D2": "Fill Pointer",
+    "D3": "Drain Pointer",
+    "D10": "Working Fill %",
+    "D11": "Working Drain %",
+    "D20": "Level %",
+    "D100": "Fill % Recipe A",
+    "D101": "Fill % Recipe B",
+    "D102": "Fill % Recipe C",
+    "D110": "Drain % Recipe A",
+    "D111": "Drain % Recipe B",
+    "D112": "Drain % Recipe C",
+    "C4": "Recipe OK"
+  },
+  "dregs": {"D110": 40, "D111": 30, "D112": 25},
+  "dfmt": {}
+}
