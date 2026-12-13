@@ -1,0 +1,711 @@
+{
+  "version": 2,
+  "name": "Palletizer — Pick & Place Sequence",
+  "exported": "2026-09-28T00:00:00.000Z",
+  "program": [
+    {
+      "id": 1,
+      "rn": 0,
+      "comment": "BUSY — C11 ON whenever any step bit (C1–C9) is active",
+      "elements": [
+        {
+          "id": 100,
+          "kind": "parallel",
+          "type": "",
+          "addr": "",
+          "branches": [
+            [
+              {
+                "id": 101,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C1"
+              }
+            ],
+            [
+              {
+                "id": 102,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C2"
+              }
+            ],
+            [
+              {
+                "id": 103,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C3"
+              }
+            ],
+            [
+              {
+                "id": 104,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C4"
+              }
+            ],
+            [
+              {
+                "id": 105,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C5"
+              }
+            ],
+            [
+              {
+                "id": 106,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C6"
+              }
+            ],
+            [
+              {
+                "id": 107,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C7"
+              }
+            ],
+            [
+              {
+                "id": 108,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C8"
+              }
+            ],
+            [
+              {
+                "id": 109,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C9"
+              }
+            ]
+          ]
+        },
+        {
+          "id": 110,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "C11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "rn": 1,
+      "comment": "START CYCLE — skid present (X10), pallet not full (!CT1/DN), no step active (!C11)",
+      "elements": [
+        {
+          "id": 111,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X10"
+        },
+        {
+          "id": 112,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "CT1/DN"
+        },
+        {
+          "id": 113,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "C11"
+        },
+        {
+          "id": 114,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C1"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "rn": 2,
+      "comment": "C1→C2 — box arrived at pick position (X1 ON)",
+      "elements": [
+        {
+          "id": 115,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C1"
+        },
+        {
+          "id": 116,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X1"
+        },
+        {
+          "id": 117,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C1"
+        },
+        {
+          "id": 118,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C2"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "rn": 3,
+      "comment": "C2→C3 — arm at pick X (X5 ON), lower gripper",
+      "elements": [
+        {
+          "id": 119,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C2"
+        },
+        {
+          "id": 120,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X5"
+        },
+        {
+          "id": 121,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C2"
+        },
+        {
+          "id": 122,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C3"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "rn": 4,
+      "comment": "C3→C4 — contact pressure at pick (X9 ON): latch grip, begin rise",
+      "elements": [
+        {
+          "id": 123,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C3"
+        },
+        {
+          "id": 124,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X9"
+        },
+        {
+          "id": 125,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C10"
+        },
+        {
+          "id": 126,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C3"
+        },
+        {
+          "id": 127,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C4"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "rn": 5,
+      "comment": "C4→C5 — grip confirmed (X4 ON): Y2 drops, arm rises, move to place column",
+      "elements": [
+        {
+          "id": 128,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C4"
+        },
+        {
+          "id": 129,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X4"
+        },
+        {
+          "id": 130,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C4"
+        },
+        {
+          "id": 131,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C5"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "rn": 6,
+      "comment": "C5→C6 — arm fully up (X3) AND at correct place column (X6 or X7): lower to stack",
+      "elements": [
+        {
+          "id": 132,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C5"
+        },
+        {
+          "id": 133,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X3"
+        },
+        {
+          "id": 134,
+          "kind": "parallel",
+          "type": "",
+          "addr": "",
+          "branches": [
+            [
+              {
+                "id": 135,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "X6"
+              }
+            ],
+            [
+              {
+                "id": 136,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "X7"
+              }
+            ]
+          ]
+        },
+        {
+          "id": 137,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C5"
+        },
+        {
+          "id": 138,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C6"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "rn": 7,
+      "comment": "C6→C7 — contact at place (X9): count box, release grip, begin rise",
+      "elements": [
+        {
+          "id": 139,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C6"
+        },
+        {
+          "id": 140,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X9"
+        },
+        {
+          "id": 141,
+          "kind": "block",
+          "type": "CTU",
+          "addr": "CT1",
+          "pre": 6
+        },
+        {
+          "id": 142,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C10"
+        },
+        {
+          "id": 143,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C6"
+        },
+        {
+          "id": 144,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C7"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "rn": 8,
+      "comment": "C7→C8 — arm fully up after release (X3 ON): return to home X",
+      "elements": [
+        {
+          "id": 145,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C7"
+        },
+        {
+          "id": 146,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X3"
+        },
+        {
+          "id": 147,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C7"
+        },
+        {
+          "id": 148,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C8"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "rn": 9,
+      "comment": "C8→C1 — arm at home X (X2), pallet not full: feed next box",
+      "elements": [
+        {
+          "id": 149,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C8"
+        },
+        {
+          "id": 150,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X2"
+        },
+        {
+          "id": 151,
+          "kind": "contact",
+          "type": "XIO",
+          "addr": "CT1/DN"
+        },
+        {
+          "id": 152,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C8"
+        },
+        {
+          "id": 153,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C1"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "rn": 10,
+      "comment": "C8→C9 — arm at home X (X2), pallet FULL (CT1/DN): start eject",
+      "elements": [
+        {
+          "id": 154,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C8"
+        },
+        {
+          "id": 155,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "X2"
+        },
+        {
+          "id": 156,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "CT1/DN"
+        },
+        {
+          "id": 157,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C8"
+        },
+        {
+          "id": 158,
+          "kind": "output",
+          "type": "OTL",
+          "addr": "C9"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "rn": 11,
+      "comment": "EJECT TIMER — T1 runs for 4 s while eject step (C9) is active",
+      "elements": [
+        {
+          "id": 159,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C9"
+        },
+        {
+          "id": 160,
+          "kind": "block",
+          "type": "TON",
+          "addr": "T1",
+          "pre": 4000
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "rn": 12,
+      "comment": "EJECT COMPLETE — T1 done: clear eject step, reset counter; new cycle starts when X10 returns",
+      "elements": [
+        {
+          "id": 161,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C9"
+        },
+        {
+          "id": 162,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "T1/DN"
+        },
+        {
+          "id": 163,
+          "kind": "output",
+          "type": "OTU",
+          "addr": "C9"
+        },
+        {
+          "id": 164,
+          "kind": "block",
+          "type": "RES",
+          "addr": "CT1",
+          "pre": 0
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "rn": 13,
+      "comment": "Y1 — ARM MOVE X: extend during all steps from pick through rise-after-place (C2–C7)",
+      "elements": [
+        {
+          "id": 165,
+          "kind": "parallel",
+          "type": "",
+          "addr": "",
+          "branches": [
+            [
+              {
+                "id": 166,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C2"
+              }
+            ],
+            [
+              {
+                "id": 167,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C3"
+              }
+            ],
+            [
+              {
+                "id": 168,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C4"
+              }
+            ],
+            [
+              {
+                "id": 169,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C5"
+              }
+            ],
+            [
+              {
+                "id": 170,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C6"
+              }
+            ],
+            [
+              {
+                "id": 171,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C7"
+              }
+            ]
+          ]
+        },
+        {
+          "id": 172,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y1"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "rn": 14,
+      "comment": "Y2 — ARM MOVE Y (Lower): ON during Lower-to-Pick (C3) and Lower-to-Place (C6)",
+      "elements": [
+        {
+          "id": 173,
+          "kind": "parallel",
+          "type": "",
+          "addr": "",
+          "branches": [
+            [
+              {
+                "id": 174,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C3"
+              }
+            ],
+            [
+              {
+                "id": 175,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": 176,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y2"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "rn": 15,
+      "comment": "Y3 — GRIP (Vacuum): driven by latch bit C10 — set at pick contact, cleared at place contact",
+      "elements": [
+        {
+          "id": 177,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C10"
+        },
+        {
+          "id": 178,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "rn": 16,
+      "comment": "Y4 — FEED CONVEYOR: ON during Feed step (C1) only",
+      "elements": [
+        {
+          "id": 179,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C1"
+        },
+        {
+          "id": 180,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y4"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "rn": 17,
+      "comment": "Y5 — PALLET EJECT: ON during Eject step (C9); scene animates pallet out and empty pallet in",
+      "elements": [
+        {
+          "id": 181,
+          "kind": "contact",
+          "type": "XIC",
+          "addr": "C9"
+        },
+        {
+          "id": 182,
+          "kind": "output",
+          "type": "OTE",
+          "addr": "Y5"
+        }
+      ]
+    }
+  ],
+  "comments": {
+    "C1": "Feed Step",
+    "C2": "Extend to Pick",
+    "C3": "Lower to Pick",
+    "C4": "Rise with Box",
+    "C5": "Move to Place",
+    "C6": "Lower to Place",
+    "C7": "Rise after Place",
+    "C8": "Return Home",
+    "C9": "Pallet Eject Step",
+    "C11": "Busy Flag",
+    "X10": "Skid Present",
+    "CT1/DN": "Pallet Full",
+    "X1": "Box Present",
+    "X5": "At Pick X",
+    "X9": "Contact Pressure",
+    "C10": "Grip Latch",
+    "X4": "Grip Confirm",
+    "X3": "Arm Home Y (Up)",
+    "X6": "At Place X1 (Col 1)",
+    "X7": "At Place X2 (Col 2)",
+    "CT1": "Box Counter",
+    "X2": "Arm Home X",
+    "T1": "Eject Hold 4 s",
+    "T1/DN": "Eject Timer Done",
+    "Y1": "Arm Move X",
+    "Y2": "Arm Move Y — Lower",
+    "Y3": "Grip Close — Vacuum",
+    "Y4": "Feed Conveyor Enable",
+    "Y5": "Pallet Eject Conveyor"
+  }
+}
