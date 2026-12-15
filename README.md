@@ -17,6 +17,7 @@ Help: [simulator help](https://accautomation.ca/simulator/acc-plc-simulator-help
 
 | Example | Files | Tutorial | Video |
 |---|---|---|---|
+| [Start Here: Your First PLC Program (Start/Stop Seal-In)](start-here/) | Ladder + ST | [Read](https://accautomation.ca/learn-plc-programming-free/) | [Watch](https://youtu.be/jLOkZ3WAEFw) |
 | [Motor Starter: Seal-In, N.C. Stop and Warning Horn](motor-starter/) | Ladder + ST | [Read](https://accautomation.ca/motor-starter-ladder-logic-seal-in-warning-horn/) | [Watch](https://youtu.be/ND6TyWtoe64) |
 | [PLC Timers: TON vs TOF vs RTO](timers-ton-tof-rto/) | Ladder + ST | [Read](https://accautomation.ca/plc-timers-explained-ton-tof-rto/) | [Watch](https://youtu.be/TL4jVWr_xL4) |
 | [PLC Counters: CTU, CTD and CTUD](counters-ctu-ctd-ctud/) | Ladder + ST | [Read](https://accautomation.ca/plc-counters-ctu-ctd-ctud/) | [Watch](https://youtu.be/OYDyXmTduXU) |
