@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "name": "Start Here: Your First PLC Program (Start/Stop Seal-In)",
+  "exported": "2026-12-14T00:00:00.000Z",
+  "notes": "Control Panel scene example for the beginner path. X1 = Start (N.O.). X2 = Stop (N.C., ON while not pressed, so it is examined with XIC). Y1 = Motor Run light. Press Start and Y1 turns on and seals itself in through its own contact; press Stop and it turns off. Link the Control Panel scene as the only scene, at offset 0.",
+  "program": [
+    {"id": 1, "rn": 0,
+     "comment": "START / STOP SEAL-IN — Start turns on Y1, the Y1 contact holds it on, Stop (N.C., examined with XIC) breaks the circuit",
+     "elements": [
+       {"id": 101, "kind": "parallel", "branches": [
+         [{"id": 102, "kind": "contact", "type": "XIC", "addr": "X1"}],
+         [{"id": 103, "kind": "contact", "type": "XIC", "addr": "Y1"}]
+       ]},
+       {"id": 104, "kind": "contact", "type": "XIC", "addr": "X2"},
+       {"id": 105, "kind": "output", "type": "OTE", "addr": "Y1"}
+     ]}
+  ],
+  "comments": {
+    "X1": "Start PB",
+    "X2": "Stop PB (N.C.)",
+    "Y1": "Motor Run Light"
+  }
+}
