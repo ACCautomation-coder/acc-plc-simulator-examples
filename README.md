@@ -23,6 +23,7 @@ Help: [simulator help](https://accautomation.ca/simulator/acc-plc-simulator-help
 | [PLC Counters: CTU, CTD and CTUD](counters-ctu-ctd-ctud/) | Ladder + ST | [Read](https://accautomation.ca/plc-counters-ctu-ctd-ctud/) | [Watch](https://youtu.be/OYDyXmTduXU) |
 | [Rising Edge One-Shot (P and N Contacts)](rising-edge-one-shot/) | Ladder + ST | [Read](https://accautomation.ca/rising-edge-one-shot-ladder-logic-p-n-contacts/) | [Watch](https://youtu.be/E5_GltWCxrw) |
 | [PLC System Bits: First Scan and Clock Pulses](system-bits/) | Ladder + ST | [Read](https://accautomation.ca/plc-system-bits-first-scan-clock-pulses/) | [Watch](https://youtu.be/ptSYjU6r3PQ) |
+| [PLC Interview Question: Last Rung Wins (Same Output in Two Rungs)](interview-last-rung-wins/) | Ladder | [Read](https://accautomation.ca/plc-interview-questions/) | [Watch](https://youtu.be/RDnCuNtONwg) |
 
 ## Sequencing
 
