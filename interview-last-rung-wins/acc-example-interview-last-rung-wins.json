@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "name": "Interview Question: The Same Output in Two Rungs (Last Rung Wins)",
+  "exported": "2026-12-15T00:00:00.000Z",
+  "notes": "Control Panel scene example for the PLC interview questions post. A deliberate mistake: Y1 is written by two OTE rungs. X1 = Start (N.O.), X3 = Jog (N.O.), Y1 = Motor Run light. Press Start: rung 0 turns Y1 ON in memory, then rung 1 (X3 false) turns it OFF again before the outputs are written, so the light stays off. Press Jog and the light comes on, because rung 1 is the last word. Fix: write each output once, and OR the conditions in one rung. Link the Control Panel scene as the only scene, at offset 0.",
+  "program": [
+    {"id": 1, "rn": 0, "comment": "MISTAKE (1 of 2) — Start writes Y1. This rung is solved first, so whatever it does is overwritten by rung 0001", "elements": [
+      {"id": 101, "kind": "contact", "type": "XIC", "addr": "X1"},
+      {"id": 102, "kind": "output", "type": "OTE", "addr": "Y1"}]},
+    {"id": 2, "rn": 1, "comment": "MISTAKE (2 of 2) — Jog writes the SAME Y1. The last rung wins: the light follows Jog only. Fix: one rung, X1 OR X3 → Y1", "elements": [
+      {"id": 103, "kind": "contact", "type": "XIC", "addr": "X3"},
+      {"id": 104, "kind": "output", "type": "OTE", "addr": "Y1"}]}
+  ],
+  "comments": {"X1": "Start PB", "X3": "Jog PB", "Y1": "Motor Run Light"}
+}
