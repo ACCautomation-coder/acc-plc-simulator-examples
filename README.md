@@ -32,6 +32,7 @@ Help: [simulator help](https://accautomation.ca/simulator/acc-plc-simulator-help
 | [PLC Drum Sequencer: Traffic Light](drum-sequencer-traffic-light/) | Ladder + ST | [Read](https://accautomation.ca/plc-drum-sequencer-traffic-light/) | [Watch](https://youtu.be/LTq9LSfb6W4) |
 | [Online Edit on a Running PLC](online-edit/) | Ladder | [Read](https://accautomation.ca/plc-online-edit-running-plc/) | [Watch](https://youtu.be/UE3B8dvj8os) |
 | [Bottle Reject Tracking with a Bit Shift Register (BSL)](bottle-tracking-bsl/) | Ladder | [Read](https://accautomation.ca/free-plc-simulator-update-online-editing-drum-sequencer/) | [Watch](https://youtu.be/_PJaUYQenfE) |
+| [ChatGPT Writes It, ACC Runs It (Ep 1): Conveyor Shuttle](chatgpt-conveyor-ep1/) | Ladder + ST | [Read](https://accautomation.ca/chatgpt-plc-ladder-logic-conveyor/) | [Watch](https://youtu.be/8QFCrFcc0_I) |
 | [Conveyor Shuttle Control (State Machine)](conveyor-shuttle/) | Ladder + ST | - | - |
 
 ## Analog and data
