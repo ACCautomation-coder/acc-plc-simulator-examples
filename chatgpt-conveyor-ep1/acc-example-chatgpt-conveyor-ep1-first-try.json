@@ -1,0 +1,210 @@
+{
+  "version": 2,
+  "name": "Conveyor Shuttle - 3 Round Trips",
+  "exported": "2026-12-18T12:48:00.000Z",
+  "notes": "ACC PLC Simulator Conveyor scene. Forward to right sensor, wait 2 seconds, reverse to left sensor, wait 2 seconds. Repeat for 3 complete round trips. Stop has priority. Next Start resets the counter.",
+  "program": [
+    {
+      "id": 1,
+      "rn": 0,
+      "comment": "START ONE SHOT",
+      "elements": [
+        {"id": 101, "kind": "contact", "type": "XIC", "addr": "X1"},
+        {"id": 102, "kind": "contact", "type": "XIO", "addr": "C105"},
+        {"id": 103, "kind": "output", "type": "OTE", "addr": "C106"}
+      ]
+    },
+    {
+      "id": 2,
+      "rn": 1,
+      "comment": "START MEMORY",
+      "elements": [
+        {"id": 104, "kind": "contact", "type": "XIC", "addr": "X1"},
+        {"id": 105, "kind": "output", "type": "OTE", "addr": "C105"}
+      ]
+    },
+    {
+      "id": 3,
+      "rn": 2,
+      "comment": "START REQUEST - Stop must be healthy",
+      "elements": [
+        {"id": 106, "kind": "contact", "type": "XIC", "addr": "X2"},
+        {"id": 107, "kind": "contact", "type": "XIC", "addr": "C106"},
+        {"id": 108, "kind": "output", "type": "OTE", "addr": "C107"}
+      ]
+    },
+    {
+      "id": 4,
+      "rn": 3,
+      "comment": "RESET COMPLETED ROUND TRIP COUNTER ON START",
+      "elements": [
+        {"id": 109, "kind": "contact", "type": "XIC", "addr": "C107"},
+        {"id": 110, "kind": "block", "type": "RES", "addr": "CT1", "pre": 0}
+      ]
+    },
+    {
+      "id": 5,
+      "rn": 4,
+      "comment": "FORWARD STATE - Start or completed left wait; stop at right sensor",
+      "elements": [
+        {"id": 111, "kind": "contact", "type": "XIC", "addr": "X2"},
+        {
+          "id": 112,
+          "kind": "parallel",
+          "branches": [
+            [{"id": 113, "kind": "contact", "type": "XIC", "addr": "C107"}],
+            [
+              {"id": 114, "kind": "contact", "type": "XIC", "addr": "C101"},
+              {"id": 115, "kind": "contact", "type": "XIO", "addr": "X4"}
+            ],
+            [
+              {"id": 116, "kind": "contact", "type": "P", "addr": "T2"},
+              {"id": 117, "kind": "contact", "type": "XIO", "addr": "CT1"}
+            ]
+          ]
+        },
+        {"id": 118, "kind": "output", "type": "OTE", "addr": "C101"}
+      ]
+    },
+    {
+      "id": 6,
+      "rn": 5,
+      "comment": "RIGHT WAIT STATE - Enter at right sensor, hold until timer done",
+      "elements": [
+        {"id": 119, "kind": "contact", "type": "XIC", "addr": "X2"},
+        {
+          "id": 120,
+          "kind": "parallel",
+          "branches": [
+            [
+              {"id": 121, "kind": "contact", "type": "XIC", "addr": "C101"},
+              {"id": 122, "kind": "contact", "type": "XIC", "addr": "X4"}
+            ],
+            [
+              {"id": 123, "kind": "contact", "type": "XIC", "addr": "C102"},
+              {"id": 124, "kind": "contact", "type": "XIO", "addr": "T1"}
+            ]
+          ]
+        },
+        {"id": 125, "kind": "output", "type": "OTE", "addr": "C102"}
+      ]
+    },
+    {
+      "id": 7,
+      "rn": 6,
+      "comment": "RIGHT END DWELL TIMER - 2 seconds",
+      "elements": [
+        {"id": 126, "kind": "contact", "type": "XIC", "addr": "C102"},
+        {"id": 127, "kind": "block", "type": "TON", "addr": "T1", "pre": 2000}
+      ]
+    },
+    {
+      "id": 8,
+      "rn": 7,
+      "comment": "REVERSE STATE - Start reverse after right dwell, stop at left sensor",
+      "elements": [
+        {"id": 128, "kind": "contact", "type": "XIC", "addr": "X2"},
+        {
+          "id": 129,
+          "kind": "parallel",
+          "branches": [
+            [
+              {"id": 130, "kind": "contact", "type": "XIC", "addr": "C102"},
+              {"id": 131, "kind": "contact", "type": "XIC", "addr": "T1"}
+            ],
+            [
+              {"id": 132, "kind": "contact", "type": "XIC", "addr": "C103"},
+              {"id": 133, "kind": "contact", "type": "XIO", "addr": "X3"}
+            ]
+          ]
+        },
+        {"id": 134, "kind": "output", "type": "OTE", "addr": "C103"}
+      ]
+    },
+    {
+      "id": 9,
+      "rn": 8,
+      "comment": "LEFT WAIT STATE - Enter at left sensor, hold until timer done",
+      "elements": [
+        {"id": 135, "kind": "contact", "type": "XIC", "addr": "X2"},
+        {
+          "id": 136,
+          "kind": "parallel",
+          "branches": [
+            [
+              {"id": 137, "kind": "contact", "type": "XIC", "addr": "C103"},
+              {"id": 138, "kind": "contact", "type": "XIC", "addr": "X3"}
+            ],
+            [
+              {"id": 139, "kind": "contact", "type": "XIC", "addr": "C104"},
+              {"id": 140, "kind": "contact", "type": "XIO", "addr": "T2"}
+            ]
+          ]
+        },
+        {"id": 141, "kind": "output", "type": "OTE", "addr": "C104"}
+      ]
+    },
+    {
+      "id": 10,
+      "rn": 9,
+      "comment": "LEFT END DWELL TIMER - 2 seconds",
+      "elements": [
+        {"id": 142, "kind": "contact", "type": "XIC", "addr": "C104"},
+        {"id": 143, "kind": "block", "type": "TON", "addr": "T2", "pre": 2000}
+      ]
+    },
+    {
+      "id": 11,
+      "rn": 10,
+      "comment": "ROUND TRIP COUNTER - Count once when left dwell finishes",
+      "elements": [
+        {"id": 144, "kind": "contact", "type": "XIC", "addr": "X2"},
+        {"id": 145, "kind": "contact", "type": "P", "addr": "T2"},
+        {"id": 146, "kind": "block", "type": "CTU", "addr": "CT1", "pre": 3}
+      ]
+    },
+    {
+      "id": 12,
+      "rn": 11,
+      "comment": "CONVEYOR MOTOR RUN - Forward or reverse",
+      "elements": [
+        {
+          "id": 147,
+          "kind": "parallel",
+          "branches": [
+            [{"id": 148, "kind": "contact", "type": "XIC", "addr": "C101"}],
+            [{"id": 149, "kind": "contact", "type": "XIC", "addr": "C103"}]
+          ]
+        },
+        {"id": 150, "kind": "output", "type": "OTE", "addr": "Y1"}
+      ]
+    },
+    {
+      "id": 13,
+      "rn": 12,
+      "comment": "CONVEYOR DIRECTION - Reverse only",
+      "elements": [
+        {"id": 151, "kind": "contact", "type": "XIC", "addr": "C103"},
+        {"id": 152, "kind": "output", "type": "OTE", "addr": "Y2"}
+      ]
+    }
+  ],
+  "comments": {
+    "X1": "Start Pushbutton NO",
+    "X2": "Stop Pushbutton NC",
+    "X3": "Left Sensor",
+    "X4": "Right Sensor",
+    "Y1": "Conveyor Motor Run",
+    "Y2": "Conveyor Reverse Direction",
+    "C101": "Forward State",
+    "C102": "Right End Wait State",
+    "C103": "Reverse State",
+    "C104": "Left End Wait State",
+    "C105": "Start Memory",
+    "C106": "Start One Shot",
+    "C107": "Start Request",
+    "T1": "Right End 2 Second Timer",
+    "T2": "Left End 2 Second Timer",
+    "CT1": "Completed Round Trip Counter - Preset 3"
+  }
+}
