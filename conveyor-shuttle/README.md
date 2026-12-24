@@ -2,6 +2,8 @@
 
 Start travels the box right, reverses it back to the left sensor, then stops. A simple state machine with stop priority.
 
+- 📖 **Full tutorial:** [Ladder Logic vs Structured Text: Why Your Code Might Fail](https://accautomation.ca/structured-text-vs-ladder-logic/)
+- ▶️ **Video:** https://youtu.be/ikFIiUbz25Q
 - 🖥️ **Run it free in your browser:** [ACC PLC Simulator](https://accautomation.ca/simulator/), no install
 - 🤖 Section 6 and 8.6 of the [AI Program Guide](https://accautomation.ca/simulator/acc-ai-guide.md) walk through this program line by line.
 
