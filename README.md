@@ -17,13 +17,13 @@ Help: [simulator help](https://accautomation.ca/simulator/acc-plc-simulator-help
 
 | Example | Files | Tutorial | Video |
 |---|---|---|---|
-| [Start Here: Your First PLC Program (Start/Stop Seal-In)](start-here/) | Ladder + ST | [Read](https://accautomation.ca/learn-plc-programming-free/) | [Watch](https://youtu.be/jLOkZ3WAEFw) |
+| [Start Here: Your First PLC Program (Start/Stop Seal-In)](start-here/) | Ladder + ST | Coming Jan 4 | Coming Jan 4 |
 | [Motor Starter: Seal-In, N.C. Stop and Warning Horn](motor-starter/) | Ladder + ST | [Read](https://accautomation.ca/motor-starter-ladder-logic-seal-in-warning-horn/) | [Watch](https://youtu.be/ND6TyWtoe64) |
 | [PLC Timers: TON vs TOF vs RTO](timers-ton-tof-rto/) | Ladder + ST | [Read](https://accautomation.ca/plc-timers-explained-ton-tof-rto/) | [Watch](https://youtu.be/TL4jVWr_xL4) |
 | [PLC Counters: CTU, CTD and CTUD](counters-ctu-ctd-ctud/) | Ladder + ST | [Read](https://accautomation.ca/plc-counters-ctu-ctd-ctud/) | [Watch](https://youtu.be/OYDyXmTduXU) |
 | [Rising Edge One-Shot (P and N Contacts)](rising-edge-one-shot/) | Ladder + ST | [Read](https://accautomation.ca/rising-edge-one-shot-ladder-logic-p-n-contacts/) | [Watch](https://youtu.be/E5_GltWCxrw) |
 | [PLC System Bits: First Scan and Clock Pulses](system-bits/) | Ladder + ST | [Read](https://accautomation.ca/plc-system-bits-first-scan-clock-pulses/) | [Watch](https://youtu.be/ptSYjU6r3PQ) |
-| [PLC Interview Question: Last Rung Wins (Same Output in Two Rungs)](interview-last-rung-wins/) | Ladder | [Read](https://accautomation.ca/plc-interview-questions/) | [Watch](https://youtu.be/RDnCuNtONwg) |
+| [PLC Interview Question: Last Rung Wins (Same Output in Two Rungs)](interview-last-rung-wins/) | Ladder | Coming Jan 25 | Coming Jan 25 |
 
 ## Sequencing
 
@@ -32,17 +32,17 @@ Help: [simulator help](https://accautomation.ca/simulator/acc-plc-simulator-help
 | [PLC Drum Sequencer: Traffic Light](drum-sequencer-traffic-light/) | Ladder + ST | [Read](https://accautomation.ca/plc-drum-sequencer-traffic-light/) | [Watch](https://youtu.be/LTq9LSfb6W4) |
 | [Online Edit on a Running PLC](online-edit/) | Ladder | [Read](https://accautomation.ca/plc-online-edit-running-plc/) | [Watch](https://youtu.be/UE3B8dvj8os) |
 | [Bottle Reject Tracking with a Bit Shift Register (BSL)](bottle-tracking-bsl/) | Ladder | [Read](https://accautomation.ca/free-plc-simulator-update-online-editing-drum-sequencer/) | [Watch](https://youtu.be/_PJaUYQenfE) |
-| [Can ChatGPT Write PLC Ladder Logic? I Tested It on a 3D Conveyor (Ep 1)](chatgpt-conveyor-ep1/) | Ladder + ST | [Read](https://accautomation.ca/chatgpt-plc-ladder-logic-conveyor/) | [Watch](https://youtu.be/8QFCrFcc0_I) |
-| [Conveyor Shuttle Control (State Machine)](conveyor-shuttle/) | Ladder + ST | [Read](https://accautomation.ca/structured-text-vs-ladder-logic/) | [Watch](https://youtu.be/ikFIiUbz25Q) |
+| [Can ChatGPT Write PLC Ladder Logic? I Tested It on a 3D Conveyor (Ep 1)](chatgpt-conveyor-ep1/) | Ladder + ST | Coming Feb 1 | Coming Feb 1 |
+| [Conveyor Shuttle Control (State Machine)](conveyor-shuttle/) | Ladder + ST | Coming Feb 8 | Coming Feb 8 |
 
 ## Analog and data
 
 | Example | Files | Tutorial | Video |
 |---|---|---|---|
 | [Analog Scaling with SCL: 0-4095 to Engineering Units](analog-scaling-scl/) | Ladder + ST | [Read](https://accautomation.ca/plc-analog-scaling-scl/) | [Watch](https://youtu.be/WD8T9xsDfE4) |
-| [Pump Dead Band (Hysteresis): Why a Pump Short Cycles](pump-dead-band/) | Ladder + ST | [Read](https://accautomation.ca/plc-pump-dead-band-hysteresis/) | [Watch](https://youtu.be/ayPj69bhgyo) |
+| [Pump Dead Band (Hysteresis): Why a Pump Short Cycles](pump-dead-band/) | Ladder + ST | Coming Jan 18 | Coming Jan 18 |
 | [Analog Tank Level Control](analog-tank-level/) | Ladder + ST | - | - |
-| [PLC Math and Data Types: INT vs DINT vs REAL](math-data-types/) | Ladder | [Read](https://accautomation.ca/plc-math-data-types-int-dint-real/) | [Watch](https://youtu.be/RxdJ3VoL0dc) |
+| [PLC Math and Data Types: INT vs DINT vs REAL](math-data-types/) | Ladder | Coming Jan 11 | Coming Jan 11 |
 | [Indirect Addressing: Recipe Select with Pointers](indirect-addressing-recipe/) | Ladder + ST | [Read](https://accautomation.ca/plc-indirect-addressing-recipe-pointers/) | [Watch](https://youtu.be/sdn_hbPxxes) |
 | [Parts Buffer and Run-Time Service](parts-buffer-runtime/) | Ladder | [Read](https://accautomation.ca/free-plc-simulator-update-online-editing-drum-sequencer/) | [Watch](https://youtu.be/_PJaUYQenfE) |
 
