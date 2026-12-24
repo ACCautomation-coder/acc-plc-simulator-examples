@@ -2,8 +2,8 @@
 
 A batch totaliser that shows why an INT total goes negative, and how DINT and REAL fix it.
 
-- 📖 **Full step-by-step tutorial:** https://accautomation.ca/plc-math-data-types-int-dint-real/
-- ▶️ **Video:** https://youtu.be/RxdJ3VoL0dc
+- 📖 **Full step-by-step tutorial:** coming Jan 11, 2027
+- ▶️ **Video:** coming Jan 11, 2027
 - 🖥️ **Run it free in your browser:** [ACC PLC Simulator](https://accautomation.ca/simulator/), no install
 
 ## Files
@@ -77,7 +77,7 @@ Rung 8: FAULT RESET — one press of X2 clears the sticky flags and the error co
 
 ---
 
-The full explanation and the testing walkthrough are in the tutorial: **https://accautomation.ca/plc-math-data-types-int-dint-real/**
+The full explanation and the testing walkthrough are in the tutorial: **coming Jan 11, 2027**
 
 
 *From [ACC Automation](https://accautomation.ca/). Questions? Ask in the comments on the tutorial or the video.*
