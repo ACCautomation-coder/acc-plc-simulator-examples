@@ -2,8 +2,8 @@
 
 The first program on the beginner path: a Start button, a Stop button and a run light, with a seal-in so the light stays on after you let go of Start.
 
-- 📖 **Full step-by-step tutorial and the beginner path:** https://accautomation.ca/learn-plc-programming-free/
-- ▶️ **Video:** https://youtu.be/jLOkZ3WAEFw
+- 📖 **Full step-by-step tutorial and the beginner path:** coming Jan 4, 2027
+- ▶️ **Video:** coming Jan 4, 2027
 - 🖥️ **Run it free in your browser:** [ACC PLC Simulator](https://accautomation.ca/simulator/), no install
 
 ## Files
@@ -59,7 +59,7 @@ Y1 := (X1 OR Y1) AND X2;
 
 ---
 
-The full explanation, the Five Steps and the complete beginner path are in the tutorial: **https://accautomation.ca/learn-plc-programming-free/**
+The full explanation, the Five Steps and the complete beginner path are in the tutorial: **coming Jan 4, 2027**
 
 
 *From [ACC Automation](https://accautomation.ca/). Questions? Ask in the comments on the tutorial or the video.*
