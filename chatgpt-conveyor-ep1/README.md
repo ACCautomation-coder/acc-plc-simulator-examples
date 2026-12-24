@@ -6,8 +6,8 @@ Free ChatGPT, signed out, was given one link to the ACC AI Program Guide and a p
 - **Corrected ladder:** after one bug report naming the bits, ChatGPT rebuilt every transition as one rung that latches the new state and unlatches the old one. Works.
 - **Structured Text:** a CASE state machine. Worked the first time.
 
-- 📖 **Full tutorial, the prompt and the bug report:** https://accautomation.ca/chatgpt-plc-ladder-logic-conveyor/
-- ▶️ **Video:** https://youtu.be/8QFCrFcc0_I
+- 📖 **Full tutorial, the prompt and the bug report:** coming Feb 1, 2027
+- ▶️ **Video:** coming Feb 1, 2027
 - 🖥️ **Run it free in your browser:** [ACC PLC Simulator](https://accautomation.ca/simulator/), no install
 - 🤖 **Write your own with an AI:** [AI Program Guide](https://accautomation.ca/simulator/acc-ai-guide.md)
 
@@ -329,7 +329,7 @@ Y2 := (State = 3);
 
 ---
 
-Every prompt, answer and file from the test, and what the scan-order bug teaches, are in the tutorial: **https://accautomation.ca/chatgpt-plc-ladder-logic-conveyor/**
+Every prompt, answer and file from the test, and what the scan-order bug teaches, are in the tutorial: **coming Feb 1, 2027**
 
 
 *From [ACC Automation](https://accautomation.ca/). Questions? Ask in the comments on the tutorial or the video.*
