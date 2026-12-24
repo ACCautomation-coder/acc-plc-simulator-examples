@@ -2,8 +2,8 @@
 
 The first program makes the pump chatter on purpose with a single setpoint. The second fixes it with a dead band.
 
-- 📖 **Full step-by-step tutorial:** https://accautomation.ca/plc-pump-dead-band-hysteresis/
-- ▶️ **Video:** https://youtu.be/ayPj69bhgyo
+- 📖 **Full step-by-step tutorial:** coming Jan 18, 2027
+- ▶️ **Video:** coming Jan 18, 2027
 - 🖥️ **Run it free in your browser:** [ACC PLC Simulator](https://accautomation.ca/simulator/), no install
 
 ## Files
@@ -220,7 +220,7 @@ Y3 := LevelPct >= 90.0 OR X10;
 
 ---
 
-The full explanation and the testing walkthrough are in the tutorial: **https://accautomation.ca/plc-pump-dead-band-hysteresis/**
+The full explanation and the testing walkthrough are in the tutorial: **coming Jan 18, 2027**
 
 
 *From [ACC Automation](https://accautomation.ca/). Questions? Ask in the comments on the tutorial or the video.*
