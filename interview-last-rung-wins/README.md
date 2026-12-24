@@ -2,8 +2,8 @@
 
 A deliberate mistake from the PLC interview questions: output Y1 is written by two OTE rungs. Press Start and the light stays off, because the second rung overwrites Y1 before the outputs are written. The light follows only the last rung that writes it.
 
-- 📖 **Full tutorial, all 11 interview questions and the practical test:** https://accautomation.ca/plc-interview-questions/
-- ▶️ **Video:** https://youtu.be/RDnCuNtONwg
+- 📖 **Full tutorial, all 11 interview questions and the practical test:** coming Jan 25, 2027
+- ▶️ **Video:** coming Jan 25, 2027
 - 🖥️ **Run it free in your browser:** [ACC PLC Simulator](https://accautomation.ca/simulator/), no install
 
 ## Files
@@ -60,7 +60,7 @@ Rung 1: Start OR Jog turns on the run light
 
 ---
 
-The full explanation and the other interview questions, each with a simulator demo, are in the tutorial: **https://accautomation.ca/plc-interview-questions/**
+The full explanation and the other interview questions, each with a simulator demo, are in the tutorial: **coming Jan 25, 2027**
 
 
 *From [ACC Automation](https://accautomation.ca/). Questions? Ask in the comments on the tutorial or the video.*
