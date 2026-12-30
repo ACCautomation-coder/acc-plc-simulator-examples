@@ -1,0 +1,196 @@
+{
+  "format": "acc-wiring-diagram",
+  "version": 1,
+  "guide": "https://accautomation.ca/wiring-diagram/acc-wiring-ai-guide.md",
+  "name": "Sorting conveyor",
+  "plc": {
+    "brand": "click",
+    "brandName": "AutomationDirect CLICK",
+    "model": "C0-00DD2-D",
+    "cards": [
+      "C0-08ND3"
+    ]
+  },
+  "wiring": {
+    "incomingSupply": "120 VAC",
+    "plcPower": "dc",
+    "inputType": "sinking",
+    "outputType": "sourcing",
+    "paper": "tab"
+  },
+  "inputs": [
+    {
+      "address": "X001",
+      "tag": "Start_PB",
+      "description": "Start pushbutton",
+      "device": "auto",
+      "wire": {
+        "label": "101",
+        "color": "BU"
+      },
+      "supplyWire": {
+        "label": "101A",
+        "color": "BU"
+      }
+    },
+    {
+      "address": "X002",
+      "tag": "Stop_PB",
+      "description": "Stop pushbutton N.C.",
+      "device": "auto",
+      "wire": {
+        "label": "102",
+        "color": "BU"
+      },
+      "supplyWire": {
+        "label": "102A",
+        "color": "BU"
+      }
+    },
+    {
+      "address": "X003",
+      "tag": "Jog_PB",
+      "description": "Jog pushbutton",
+      "device": "auto",
+      "wire": {
+        "label": "103",
+        "color": "BU"
+      },
+      "supplyWire": {
+        "label": "103A",
+        "color": "BU"
+      }
+    },
+    {
+      "address": "X004",
+      "tag": "Motor_OL",
+      "description": "Motor overload contact",
+      "device": "nc",
+      "wire": {
+        "label": "104",
+        "color": "BU"
+      },
+      "supplyWire": {
+        "label": "104A",
+        "color": "BU"
+      }
+    },
+    {
+      "address": "X005",
+      "tag": "Entry_PE",
+      "description": "Entry photo sensor",
+      "device": "auto",
+      "wire": {
+        "label": "105",
+        "color": "BU"
+      },
+      "supplyWire": {
+        "label": "105A",
+        "color": "BU"
+      }
+    },
+    {
+      "address": "X006",
+      "tag": "Exit_PX",
+      "description": "Exit proximity sensor",
+      "device": "auto",
+      "wire": {
+        "label": "106",
+        "color": "BU"
+      },
+      "supplyWire": {
+        "label": "106A",
+        "color": "BU"
+      }
+    },
+    {
+      "address": "X007",
+      "tag": "Guard_Closed",
+      "description": "Guard door switch",
+      "device": "auto",
+      "wire": {
+        "label": "107",
+        "color": "BU"
+      },
+      "supplyWire": {
+        "label": "107A",
+        "color": "BU"
+      }
+    },
+    {
+      "address": "X008",
+      "tag": "Air_OK",
+      "description": "Air pressure switch",
+      "device": "auto",
+      "wire": {
+        "label": "108",
+        "color": "BU"
+      },
+      "supplyWire": {
+        "label": "108A",
+        "color": "BU"
+      }
+    },
+    {
+      "address": "X101",
+      "tag": "Bin_Full",
+      "description": "Reject bin full photo sensor",
+      "device": "auto",
+      "wire": {
+        "label": "109",
+        "color": "BU"
+      },
+      "supplyWire": {
+        "label": "109A",
+        "color": "BU"
+      }
+    },
+    {
+      "address": "X102",
+      "tag": "Diverter_Home",
+      "description": "Diverter home proximity sensor",
+      "device": "auto",
+      "wire": {
+        "label": "110",
+        "color": "BU"
+      },
+      "supplyWire": {
+        "label": "110A",
+        "color": "BU"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "address": "Y001",
+      "tag": "Conveyor_Run",
+      "description": "Conveyor motor contactor",
+      "device": "auto"
+    },
+    {
+      "address": "Y002",
+      "tag": "Diverter_Out",
+      "description": "Diverter solenoid valve",
+      "device": "auto"
+    },
+    {
+      "address": "Y003",
+      "tag": "Run_Light",
+      "description": "Green running light",
+      "device": "auto"
+    },
+    {
+      "address": "Y004",
+      "tag": "Fault_Light",
+      "description": "Red fault light",
+      "device": "auto"
+    },
+    {
+      "address": "Y005",
+      "tag": "Horn",
+      "description": "Warning horn",
+      "device": "auto"
+    }
+  ],
+  "supplyWires": {}
+}

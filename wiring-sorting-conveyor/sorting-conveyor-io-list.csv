@@ -1,0 +1,16 @@
+Direction,Address,Tag,Description
+Input,X001,Start_PB,Start pushbutton
+Input,X002,Stop_PB,Stop pushbutton N.C.
+Input,X003,Jog_PB,Jog pushbutton
+Input,X004,Motor_OL,Motor OL
+Input,X005,Entry_PE,Entry photo sensor
+Input,X006,Exit_PX,Exit proximity sensor
+Input,X007,Guard_Closed,Guard door switch
+Input,X008,Air_OK,Air pressure switch
+Input,X101,Bin_Full,Reject bin full photo sensor
+Input,X102,Diverter_Home,Diverter home proximity sensor
+Output,Y001,Conveyor_Run,Conveyor motor contactor
+Output,Y002,Diverter_Out,Diverter solenoid valve
+Output,Y003,Run_Light,Green running light
+Output,Y004,Fault_Light,Red fault light
+Output,Y005,Horn,Warning horn
