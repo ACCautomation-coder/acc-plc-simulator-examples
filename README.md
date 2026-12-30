@@ -55,6 +55,14 @@ Help: [simulator help](https://accautomation.ca/simulator/acc-plc-simulator-help
 | [Traffic Light Intersection Scene Program](scene-traffic-light/) | Ladder | - | - |
 | [Palletizer Pick and Place Scene Program](scene-palletizer/) | Ladder | - | - |
 
+## Wiring diagrams
+
+Example files for the free [PLC Wiring Diagram Maker](https://accautomation.ca/wiring-diagram/), which turns an I/O list into draft wiring drawings in your browser.
+
+| Example | Files | Tutorial | Video |
+|---|---|---|---|
+| [Sorting Conveyor: I/O List to Wiring Drawings](wiring-sorting-conveyor/) | CSV + JSON + PDF | Coming Jan 20 | Coming Jan 20 |
+
 ## Connect a real PLC
 
 The [ACC Modbus Bridge](https://github.com/ACCautomation-coder/acc-modbus-bridge) links the simulator's 3D scenes to a real or soft PLC (Click, BRX/Do-more, Productivity and others) over Modbus TCP or RTU.
