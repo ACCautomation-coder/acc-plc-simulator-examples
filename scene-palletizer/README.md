@@ -36,7 +36,7 @@ Rung 4: C2→C3 — arm at pick X (X5 ON), lower gripper
     IF   C2 AND X5
     THEN OTU C2  (unlatch) ; OTL C3  (latch ON)
 
-Rung 5: C3→C4 — contact pressure at pick (X9 ON): latch grip, begin rise
+Rung 5: C3→C4 — contact pressure at pick (X9 ON): latch grip, hold arm down until grip is confirmed
     IF   C3 AND X9
     THEN OTL C10  (latch ON) ; OTU C3  (unlatch) ; OTL C4  (latch ON)
 
@@ -76,8 +76,8 @@ Rung 14: Y1 — ARM MOVE X: extend during all steps from pick through rise-after
     IF   (C2 OR C3 OR C4 OR C5 OR C6 OR C7)
     THEN OTE Y1
 
-Rung 15: Y2 — ARM MOVE Y (Lower): ON during Lower-to-Pick (C3) and Lower-to-Place (C6)
-    IF   (C3 OR C6)
+Rung 15: Y2 — ARM MOVE Y (Lower): ON during Lower-to-Pick (C3), Grip (C4, until X4 confirms) and Lower-to-Place (C6)
+    IF   (C3 OR C4 OR C6)
     THEN OTE Y2
 
 Rung 16: Y3 — GRIP (Vacuum): driven by latch bit C10 — set at pick contact, cleared at place contact
@@ -101,7 +101,7 @@ Rung 18: Y5 — PALLET EJECT: ON during Eject step (C9); scene animates pallet o
 | `C1` | Feed Step |
 | `C2` | Extend to Pick |
 | `C3` | Lower to Pick |
-| `C4` | Rise with Box |
+| `C4` | Grip — Wait for Confirm |
 | `C5` | Move to Place |
 | `C6` | Lower to Place |
 | `C7` | Rise after Place |

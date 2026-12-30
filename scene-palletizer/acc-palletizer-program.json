@@ -192,7 +192,7 @@
     {
       "id": 5,
       "rn": 4,
-      "comment": "C3→C4 — contact pressure at pick (X9 ON): latch grip, begin rise",
+      "comment": "C3→C4 — contact pressure at pick (X9 ON): latch grip, hold arm down until grip is confirmed",
       "elements": [
         {
           "id": 123,
@@ -585,7 +585,7 @@
     {
       "id": 15,
       "rn": 14,
-      "comment": "Y2 — ARM MOVE Y (Lower): ON during Lower-to-Pick (C3) and Lower-to-Place (C6)",
+      "comment": "Y2 — ARM MOVE Y (Lower): ON during Lower-to-Pick (C3), Grip (C4, until X4 confirms) and Lower-to-Place (C6)",
       "elements": [
         {
           "id": 173,
@@ -599,6 +599,14 @@
                 "kind": "contact",
                 "type": "XIC",
                 "addr": "C3"
+              }
+            ],
+            [
+              {
+                "id": 183,
+                "kind": "contact",
+                "type": "XIC",
+                "addr": "C4"
               }
             ],
             [
@@ -681,7 +689,7 @@
     "C1": "Feed Step",
     "C2": "Extend to Pick",
     "C3": "Lower to Pick",
-    "C4": "Rise with Box",
+    "C4": "Grip — Wait for Confirm",
     "C5": "Move to Place",
     "C6": "Lower to Place",
     "C7": "Rise after Place",
