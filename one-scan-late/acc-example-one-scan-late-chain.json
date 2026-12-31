@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "name": "One Scan Late: A Backwards Chain of 11 Rungs",
+  "exported": "2027-02-15T00:00:00.000Z",
+  "notes": "Control Panel example for \"Why Does My Logic Work One Scan Late?\" Eleven rungs in the worst order: each reads a bit written one rung below it, so each adds one scan. Hold Jog (X3): the light Y1 comes ON 10 scans after C10, about 1 second at the simulator's 100 ms scan. Setup: link the Control Panel scene as the only scene, at offset 0, and press RUN. To use STEP, link no scene and click X3 in the I/O panel. The same rungs in the right order are in acc-example-one-scan-late-chain-fixed.json.",
+  "program": [
+    {"id": 1, "rn": 0, "comment": "LAST LINK — the light. Reads C1, which is written on the rung BELOW", "elements": [{"id": 115, "kind": "contact", "type": "XIC", "addr": "C1"}, {"id": 116, "kind": "output", "type": "OTE", "addr": "Y1"}]},
+    {"id": 2, "rn": 1, "comment": "BACKWARDS — C1 reads C2, written one rung BELOW: one more scan late", "elements": [{"id": 117, "kind": "contact", "type": "XIC", "addr": "C2"}, {"id": 118, "kind": "output", "type": "OTE", "addr": "C1"}]},
+    {"id": 3, "rn": 2, "comment": "BACKWARDS — C2 reads C3, written one rung BELOW: one more scan late", "elements": [{"id": 119, "kind": "contact", "type": "XIC", "addr": "C3"}, {"id": 120, "kind": "output", "type": "OTE", "addr": "C2"}]},
+    {"id": 4, "rn": 3, "comment": "BACKWARDS — C3 reads C4, written one rung BELOW: one more scan late", "elements": [{"id": 121, "kind": "contact", "type": "XIC", "addr": "C4"}, {"id": 122, "kind": "output", "type": "OTE", "addr": "C3"}]},
+    {"id": 5, "rn": 4, "comment": "BACKWARDS — C4 reads C5, written one rung BELOW: one more scan late", "elements": [{"id": 123, "kind": "contact", "type": "XIC", "addr": "C5"}, {"id": 124, "kind": "output", "type": "OTE", "addr": "C4"}]},
+    {"id": 6, "rn": 5, "comment": "BACKWARDS — C5 reads C6, written one rung BELOW: one more scan late", "elements": [{"id": 125, "kind": "contact", "type": "XIC", "addr": "C6"}, {"id": 126, "kind": "output", "type": "OTE", "addr": "C5"}]},
+    {"id": 7, "rn": 6, "comment": "BACKWARDS — C6 reads C7, written one rung BELOW: one more scan late", "elements": [{"id": 127, "kind": "contact", "type": "XIC", "addr": "C7"}, {"id": 128, "kind": "output", "type": "OTE", "addr": "C6"}]},
+    {"id": 8, "rn": 7, "comment": "BACKWARDS — C7 reads C8, written one rung BELOW: one more scan late", "elements": [{"id": 129, "kind": "contact", "type": "XIC", "addr": "C8"}, {"id": 130, "kind": "output", "type": "OTE", "addr": "C7"}]},
+    {"id": 9, "rn": 8, "comment": "BACKWARDS — C8 reads C9, written one rung BELOW: one more scan late", "elements": [{"id": 131, "kind": "contact", "type": "XIC", "addr": "C9"}, {"id": 132, "kind": "output", "type": "OTE", "addr": "C8"}]},
+    {"id": 10, "rn": 9, "comment": "BACKWARDS — C9 reads C10, written one rung BELOW: one more scan late", "elements": [{"id": 133, "kind": "contact", "type": "XIC", "addr": "C10"}, {"id": 134, "kind": "output", "type": "OTE", "addr": "C9"}]},
+    {"id": 11, "rn": 10, "comment": "FIRST LINK — Jog starts the chain, on the LAST rung", "elements": [{"id": 135, "kind": "contact", "type": "XIC", "addr": "X3"}, {"id": 136, "kind": "output", "type": "OTE", "addr": "C10"}]}
+  ],
+  "comments": {"X3": "Jog PB", "Y1": "Motor Run Light", "C1": "Link 1", "C2": "Link 2", "C3": "Link 3", "C4": "Link 4", "C5": "Link 5", "C6": "Link 6", "C7": "Link 7", "C8": "Link 8", "C9": "Link 9", "C10": "Link 10"}
+}

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "One Scan Late: The Light Is Above the Run Command",
+  "exported": "2027-02-15T00:00:00.000Z",
+  "notes": "Control Panel example for \"Why Does My Logic Work One Scan Late?\" A deliberate mistake: rung 0000 reads C1 before rung 0001 writes it, so Y1 follows C1 one scan late, both ON and OFF. Setup: to use STEP, link no scene, and click X2 (Stop, N.C.) ON in the I/O panel first. To run it, link the Control Panel scene as the only scene, at offset 0; the scene holds X2 ON. Then click X1 ON and press STEP twice: after STEP 1 C1 is ON and Y1 is OFF; after STEP 2 Y1 is ON. Fix: move rung 0000 below rung 0001 (acc-example-one-scan-late-fixed.json).",
+  "program": [
+    {"id": 1, "rn": 0, "comment": "LATE — reads C1 before rung 0001 has written it, so Y1 uses C1 from the LAST scan", "elements": [{"id": 101, "kind": "contact", "type": "XIC", "addr": "C1"}, {"id": 102, "kind": "output", "type": "OTE", "addr": "Y1"}]},
+    {"id": 2, "rn": 1, "comment": "RUN COMMAND — Start seals in through C1, Stop (N.C.) drops it. Written BELOW the rung that uses it", "elements": [{"id": 103, "kind": "contact", "type": "XIC", "addr": "X2"}, {"id": 106, "kind": "parallel", "type": "XIC", "addr": "", "branches": [[{"id": 104, "kind": "contact", "type": "XIC", "addr": "X1"}], [{"id": 105, "kind": "contact", "type": "XIC", "addr": "C1"}]]}, {"id": 107, "kind": "output", "type": "OTE", "addr": "C1"}]}
+  ],
+  "comments": {"X1": "Start PB", "X2": "Stop PB N.C.", "Y1": "Motor Run Light", "C1": "Run Command"}
+}

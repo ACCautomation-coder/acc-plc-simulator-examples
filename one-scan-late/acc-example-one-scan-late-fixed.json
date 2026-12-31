@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "One Scan Late: Fixed (Write First, Then Read)",
+  "exported": "2027-02-15T00:00:00.000Z",
+  "notes": "Control Panel example for \"Why Does My Logic Work One Scan Late?\" The fix: the same two rungs, with the rung that writes C1 above the rung that reads it. Y1 follows C1 in the same scan. Setup: to use STEP, link no scene, and click X2 (Stop, N.C.) ON in the I/O panel first. To run it, link the Control Panel scene as the only scene, at offset 0; the scene holds X2 ON. Then click X1 ON and press STEP once: C1 and Y1 are both ON.",
+  "program": [
+    {"id": 1, "rn": 0, "comment": "RUN COMMAND — Start seals in through C1, Stop (N.C.) drops it. Written FIRST", "elements": [{"id": 108, "kind": "contact", "type": "XIC", "addr": "X2"}, {"id": 111, "kind": "parallel", "type": "XIC", "addr": "", "branches": [[{"id": 109, "kind": "contact", "type": "XIC", "addr": "X1"}], [{"id": 110, "kind": "contact", "type": "XIC", "addr": "C1"}]]}, {"id": 112, "kind": "output", "type": "OTE", "addr": "C1"}]},
+    {"id": 2, "rn": 1, "comment": "SAME SCAN — reads C1 after rung 0000 has written it", "elements": [{"id": 113, "kind": "contact", "type": "XIC", "addr": "C1"}, {"id": 114, "kind": "output", "type": "OTE", "addr": "Y1"}]}
+  ],
+  "comments": {"X1": "Start PB", "X2": "Stop PB N.C.", "Y1": "Motor Run Light", "C1": "Run Command"}
+}

@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "name": "One Scan Late: The Same 11 Rungs in Order",
+  "exported": "2027-02-15T00:00:00.000Z",
+  "notes": "Control Panel example for \"Why Does My Logic Work One Scan Late?\" The same eleven rungs as acc-example-one-scan-late-chain.json, top to bottom in the order the signal flows. Hold Jog (X3): all ten links and the light Y1 change in one scan. Setup: link the Control Panel scene as the only scene, at offset 0, and press RUN. To use STEP, link no scene and click X3 in the I/O panel.",
+  "program": [
+    {"id": 1, "rn": 0, "comment": "FIRST LINK — Jog starts the chain, on the FIRST rung", "elements": [{"id": 137, "kind": "contact", "type": "XIC", "addr": "X3"}, {"id": 138, "kind": "output", "type": "OTE", "addr": "C10"}]},
+    {"id": 2, "rn": 1, "comment": "IN ORDER — C9 reads C10, written one rung ABOVE: same scan", "elements": [{"id": 139, "kind": "contact", "type": "XIC", "addr": "C10"}, {"id": 140, "kind": "output", "type": "OTE", "addr": "C9"}]},
+    {"id": 3, "rn": 2, "comment": "IN ORDER — C8 reads C9, written one rung ABOVE: same scan", "elements": [{"id": 141, "kind": "contact", "type": "XIC", "addr": "C9"}, {"id": 142, "kind": "output", "type": "OTE", "addr": "C8"}]},
+    {"id": 4, "rn": 3, "comment": "IN ORDER — C7 reads C8, written one rung ABOVE: same scan", "elements": [{"id": 143, "kind": "contact", "type": "XIC", "addr": "C8"}, {"id": 144, "kind": "output", "type": "OTE", "addr": "C7"}]},
+    {"id": 5, "rn": 4, "comment": "IN ORDER — C6 reads C7, written one rung ABOVE: same scan", "elements": [{"id": 145, "kind": "contact", "type": "XIC", "addr": "C7"}, {"id": 146, "kind": "output", "type": "OTE", "addr": "C6"}]},
+    {"id": 6, "rn": 5, "comment": "IN ORDER — C5 reads C6, written one rung ABOVE: same scan", "elements": [{"id": 147, "kind": "contact", "type": "XIC", "addr": "C6"}, {"id": 148, "kind": "output", "type": "OTE", "addr": "C5"}]},
+    {"id": 7, "rn": 6, "comment": "IN ORDER — C4 reads C5, written one rung ABOVE: same scan", "elements": [{"id": 149, "kind": "contact", "type": "XIC", "addr": "C5"}, {"id": 150, "kind": "output", "type": "OTE", "addr": "C4"}]},
+    {"id": 8, "rn": 7, "comment": "IN ORDER — C3 reads C4, written one rung ABOVE: same scan", "elements": [{"id": 151, "kind": "contact", "type": "XIC", "addr": "C4"}, {"id": 152, "kind": "output", "type": "OTE", "addr": "C3"}]},
+    {"id": 9, "rn": 8, "comment": "IN ORDER — C2 reads C3, written one rung ABOVE: same scan", "elements": [{"id": 153, "kind": "contact", "type": "XIC", "addr": "C3"}, {"id": 154, "kind": "output", "type": "OTE", "addr": "C2"}]},
+    {"id": 10, "rn": 9, "comment": "IN ORDER — C1 reads C2, written one rung ABOVE: same scan", "elements": [{"id": 155, "kind": "contact", "type": "XIC", "addr": "C2"}, {"id": 156, "kind": "output", "type": "OTE", "addr": "C1"}]},
+    {"id": 11, "rn": 10, "comment": "LAST LINK — the light. Every link above is already solved", "elements": [{"id": 157, "kind": "contact", "type": "XIC", "addr": "C1"}, {"id": 158, "kind": "output", "type": "OTE", "addr": "Y1"}]}
+  ],
+  "comments": {"X3": "Jog PB", "Y1": "Motor Run Light", "C1": "Link 1", "C2": "Link 2", "C3": "Link 3", "C4": "Link 4", "C5": "Link 5", "C6": "Link 6", "C7": "Link 7", "C8": "Link 8", "C9": "Link 9", "C10": "Link 10"}
+}
